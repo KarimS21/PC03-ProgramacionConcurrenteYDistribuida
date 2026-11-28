@@ -2,9 +2,10 @@
 //
 // Para cada nivel de concurrencia C lanza C goroutines (clientes) que toman
 // peticiones de un canal compartido (Worker Pool) y miden la latencia de cada
-// una. Cada nivel usa un año futuro distinto, así la primera pasada recorre
-// 600 consultas nuevas (50 distritos × 12 meses: van al clúster) y la segunda
-// las repite (salen de la caché de Redis).
+// una. Cada nivel usa un año válido distinto, así la primera pasada recorre
+// 600 consultas distintas (50 distritos × 12 meses: van al clúster) y la segunda
+// las repite (salen de la caché de Redis). El llamador debe limpiar la caché
+// de predicciones antes de iniciar la prueba completa.
 //
 //	loadtest -url http://coordinator:8080 -user admin -password ... -levels 10,50,100
 package main
@@ -66,7 +67,7 @@ func main() {
 	user := flag.String("user", os.Getenv("ADMIN_USER"), "usuario")
 	pass := flag.String("password", os.Getenv("ADMIN_PASSWORD"), "contraseña")
 	levels := flag.String("levels", "10,50,100", "niveles de concurrencia")
-	firstYear := flag.Int("year", 2027, "primer año (futuro) de las consultas; cada nivel usa el siguiente")
+	firstYear := flag.Int("year", 2024, "primer año de las consultas; cada nivel usa el siguiente (2024-2026 por defecto)")
 	flag.Parse()
 
 	client := &http.Client{Timeout: 30 * time.Second, Transport: &http.Transport{MaxIdleConns: 512, MaxIdleConnsPerHost: 512, IdleConnTimeout: time.Minute}}

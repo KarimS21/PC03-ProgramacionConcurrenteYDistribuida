@@ -150,6 +150,7 @@ services:
   # Herramienta para la prueba de carga (no se levanta con "up"):
   #   docker compose --profile herramientas run --rm loadtest -url http://coordinator:8080 -levels 10,50,100
   loadtest:
+    build: .
     image: tb2-grupo3-app
     profiles: [herramientas]
     entrypoint: ["/app/loadtest"]

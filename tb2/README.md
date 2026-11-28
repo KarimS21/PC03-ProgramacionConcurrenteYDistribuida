@@ -50,7 +50,7 @@ Redis) se generan al azar y **no** se suben (`.env` está en `.gitignore`).
 | `05_go_test.ps1` | `go vet` + `go test -race` (11 paquetes) en un contenedor `golang:1.24` | `05_go_test.txt` |
 | `06_speedup.ps1` | Speedup y eficiencia con 1-3 nodos × 1-8 goroutines (Karp-Flatt) | `06_speedup.json/.csv` |
 | `07_metricas_modelo.ps1` | Validación 2025 y prueba 2026: exactitud, top-3, F1, matriz de confusión, comparación pc4/base/tb2 | `07_metricas.json/.csv/.txt` |
-| `08_carga_api.ps1` | 10, 50 y 100 clientes concurrentes (generador en Go): p50/p95/p99 y throughput | `08_carga_api.json/.csv` |
+| `08_carga_api.ps1` | 10, 50 y 100 clientes concurrentes: borra `tb2:pred:*`, verifica 600 consultas frías sin hits y las repite para medir caché | `08_carga_api.json/.csv` |
 | `09_e2e_seguridad.ps1` | Flujo completo con WebSocket, MongoDB y Redis + JWT, roles, CORS, intentos de login y cuota | `09_e2e_seguridad.json/.csv` |
 | `10_impacto.ps1` | Respuesta a la pregunta de impacto: top-10 por mes, población cubierta y verificación con 2026 | `10_impacto.json/.csv/.txt` |
 
